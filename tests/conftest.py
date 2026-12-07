@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
 from langgraph.checkpoint.memory import InMemorySaver
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
@@ -22,6 +23,10 @@ class ScriptedLLM(GenericFakeChatModel):
 
     def bind_tools(self, tools: Any, **kwargs: Any) -> ScriptedLLM:  # type: ignore[override]
         return self
+
+    def _generate(self, messages: Any, stop: Any = None, run_manager: Any = None, **kw: Any):
+        # Return the scripted AIMessage untouched (the base class stringifies list content)
+        return ChatResult(generations=[ChatGeneration(message=next(self.messages))])
 
 
 def tool_call_message(calls: list[tuple[str, dict]]) -> AIMessage:

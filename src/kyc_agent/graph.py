@@ -159,7 +159,7 @@ def build_graph(llm: BaseChatModel, checkpointer: BaseCheckpointSaver | None = N
                 f"address them:\n{review.get('comments')}\n\nPrevious draft:\n{state['draft']}"
             )
         response = llm.invoke([SystemMessage(DRAFT_SYSTEM), HumanMessage(prompt)])
-        text = response.content if isinstance(response.content, str) else str(response.content)
+        text = _text_of(response)
         return {
             "draft": text,
             "status": "awaiting_review",
