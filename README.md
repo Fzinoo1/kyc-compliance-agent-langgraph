@@ -48,6 +48,8 @@ kyc-agent status KYC-00123
 kyc-agent review KYC-00123 --reject --by "A. Reviewer" --comments "Expand the PSC section"
 kyc-agent review KYC-00123 --approve --by "A. Reviewer"
 # Approved. Memo written to output/KYC-00123.md
+
+kyc-agent run examples/case_low_risk.json --fresh   # discard a previous run of the same case
 ```
 
 Try `examples/case_high_risk.json` for a case that trips a sanctions match, a high-risk
@@ -57,7 +59,7 @@ comes back `high / decline`.
 ## Tests
 
 ```bash
-pytest -q        # 20 tests, no network, under a second
+pytest -q        # 21 tests, no network, under a second
 ruff check .
 ```
 
@@ -71,7 +73,8 @@ What is covered:
   payload exposed; approval finalises; rejection produces revision 2 with the comments in the
   prompt; invalid input fails fast at intake; the tool loop stops at the ceiling; a paused run
   survives being reopened by a fresh graph instance.
-- **CLI** round trip over a real SQLite checkpoint file in a temp directory.
+- **CLI** round trip over a real SQLite checkpoint file; re-running a case id is refused
+  unless `--fresh`, which deletes the thread rather than resuming a half-finished run.
 
 ## Layout
 

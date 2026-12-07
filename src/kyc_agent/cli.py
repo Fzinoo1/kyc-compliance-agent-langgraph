@@ -51,9 +51,21 @@ def _print_pending(graph, case_id: str) -> None:
 
 def cmd_run(args: argparse.Namespace) -> None:
     case = json.loads(Path(args.case_file).read_text())
-    graph = build_graph(get_llm(), _checkpointer())
-    graph.invoke({"case": case}, _config(case["case_id"]))
-    _print_pending(graph, case["case_id"])
+    case_id = case["case_id"]
+    checkpointer = _checkpointer()
+    graph = build_graph(get_llm(), checkpointer)
+    existing = graph.get_state(_config(case_id))
+    if existing.values:
+        if not args.fresh:
+            print(
+                f"{case_id} already has a run (status={existing.values.get('status')}). "
+                "Use 'kyc-agent status' / 'kyc-agent review', or rerun with --fresh to discard it.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+        checkpointer.delete_thread(case_id)  # start clean: never resume a half-finished run
+    graph.invoke({"case": case}, _config(case_id))
+    _print_pending(graph, case_id)
 
 
 def cmd_status(args: argparse.Namespace) -> None:
@@ -82,6 +94,7 @@ def main(argv: list[str] | None = None) -> None:
 
     r = sub.add_parser("run", help="start a case")
     r.add_argument("case_file")
+    r.add_argument("--fresh", action="store_true", help="discard any previous run of this case")
     r.set_defaults(fn=cmd_run)
 
     s = sub.add_parser("status", help="show a case's current state")
