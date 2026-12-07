@@ -1,0 +1,19 @@
+{
+  "case_id": "KYC-00123",
+  "entity_name": "Northgate Analytics Ltd",
+  "entity_type": "limited_company",
+  "jurisdiction": "GB",
+  "registration_number": "12345678",
+  "people": [
+    {"full_name": "Priya Shah", "role": "director", "nationality": "GB"},
+    {"full_name": "Tom Okafor", "role": "director", "nationality": "GB"}
+  ],
+  "documents_provided": [
+    "certificate_of_incorporation",
+    "register_of_directors",
+    "psc_register",
+    "proof_of_address",
+    "director_id"
+  ],
+  "expected_annual_volume_gbp": 250000
+}

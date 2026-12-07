@@ -1,0 +1,12 @@
+{
+  "case_id": "KYC-00124",
+  "entity_name": "Meridian Shell Holdings",
+  "entity_type": "limited_company",
+  "jurisdiction": "VG",
+  "registration_number": "87654321",
+  "people": [
+    {"full_name": "Aurelio Baptista", "role": "director", "nationality": "VE"}
+  ],
+  "documents_provided": ["certificate_of_incorporation"],
+  "expected_annual_volume_gbp": 8000000
+}

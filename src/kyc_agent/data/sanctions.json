@@ -1,0 +1,9 @@
+{
+  "_note": "Synthetic list for demonstration only. Not a real sanctions dataset.",
+  "entries": [
+    {"name": "Volkov Trading GmbH", "list": "UK OFSI (synthetic)", "programme": "Russia"},
+    {"name": "Dmitri Volkov", "list": "UK OFSI (synthetic)", "programme": "Russia"},
+    {"name": "Meridian Shell Holdings", "list": "OFAC SDN (synthetic)", "programme": "Iran"},
+    {"name": "Aurelio Baptista", "list": "EU (synthetic)", "programme": "Venezuela"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "_note": "Synthetic company registry for demonstration only.",
+  "companies": {
+    "12345678": {
+      "name": "Northgate Analytics Ltd",
+      "status": "active",
+      "incorporated": "2016-03-14",
+      "jurisdiction": "GB",
+      "sic_codes": ["62012"],
+      "officers": ["Priya Shah", "Tom Okafor"],
+      "psc": ["Priya Shah"]
+    },
+    "87654321": {
+      "name": "Meridian Shell Holdings",
+      "status": "active",
+      "incorporated": "2024-11-02",
+      "jurisdiction": "VG",
+      "sic_codes": ["64209"],
+      "officers": ["Aurelio Baptista"],
+      "psc": []
+    },
+    "11223344": {
+      "name": "Harbour Street Bakery Ltd",
+      "status": "dissolved",
+      "incorporated": "2012-06-01",
+      "jurisdiction": "GB",
+      "sic_codes": ["10710"],
+      "officers": ["Lena Marsh"],
+      "psc": ["Lena Marsh"]
+    }
+  }
+}
