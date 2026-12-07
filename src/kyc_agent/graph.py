@@ -71,9 +71,7 @@ def _text_of(message: AIMessage) -> str:
     if isinstance(content, str):
         return content
     return "\n".join(
-        b["text"] if isinstance(b, dict) and b.get("type") == "text" else ""
-        for b in content
-        if isinstance(b, dict) and b.get("type") == "text"
+        b["text"] for b in content if isinstance(b, dict) and b.get("type") == "text"
     ).strip()
 
 
