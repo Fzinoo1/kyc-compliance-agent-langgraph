@@ -65,6 +65,18 @@ Recommendation. The risk rating and recommendation are given to you and must be 
 exactly; explain them, do not change them."""
 
 
+def _text_of(message: AIMessage) -> str:
+    """Models may return a list of content blocks (thinking, text, ...). Keep only the text."""
+    content = message.content
+    if isinstance(content, str):
+        return content
+    return "\n".join(
+        b["text"] if isinstance(b, dict) and b.get("type") == "text" else ""
+        for b in content
+        if isinstance(b, dict) and b.get("type") == "text"
+    ).strip()
+
+
 def _case_text(case: CaseInput) -> str:
     people = "\n".join(f"  - {p.full_name} ({p.role}, {p.nationality})" for p in case.people)
     return (

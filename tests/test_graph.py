@@ -94,3 +94,17 @@ def test_state_survives_a_fresh_process(low_risk_case, checkpointer):
     assert fresh.get_state(config).next == ("human_review",)
     final = fresh.invoke(Command(resume={"approved": True, "reviewer": "B. Lee"}), config)
     assert final["status"] == "approved"
+
+
+def test_draft_keeps_only_text_blocks(low_risk_case, checkpointer):
+    """Models with extended thinking return a list of blocks; the memo must be the text only."""
+    messages = script_for(low_risk_case)
+    messages[-1] = AIMessage(
+        content=[
+            {"type": "thinking", "thinking": "private reasoning", "signature": "x"},
+            {"type": "text", "text": "# Memo\n\nClean case."},
+        ]
+    )
+    graph = build_graph(scripted(messages), checkpointer)
+    result = graph.invoke({"case": low_risk_case}, cfg(low_risk_case["case_id"]))
+    assert result["draft"] == "# Memo\n\nClean case."
