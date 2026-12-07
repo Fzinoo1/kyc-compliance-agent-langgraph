@@ -13,7 +13,7 @@ def get_llm(model: str | None = None, temperature: float = 0.0) -> BaseChatModel
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise RuntimeError("ANTHROPIC_API_KEY is not set. Copy .env.example to .env.")
     return ChatAnthropic(
-        model=model or os.getenv("KYC_MODEL", "claude-sonnet-4-5"),
+        model=model or os.getenv("KYC_MODEL", "claude-sonnet-5-5"),
         temperature=temperature,
         max_tokens=2048,
     )
