@@ -134,7 +134,9 @@ def build_graph(llm: BaseChatModel, checkpointer: BaseCheckpointSaver | None = N
     def assess(state: AgentState) -> AgentState:
         case = CaseInput.model_validate(state["case"])
         sanctions, company, checklist = _collect_tool_results(state["messages"])
-        assessment = rules.assess(case, sanctions, company, checklist)
+        # Score against the case's onboarding date, not today, so re-running a case gives the
+        # same rating it got at the time (otherwise "incorporated under 12 months" drifts).
+        assessment = rules.assess(case, sanctions, company, checklist, today=case.onboarding_date)
         return {"assessment": assessment.model_dump(mode="json")}
 
     def draft(state: AgentState) -> AgentState:

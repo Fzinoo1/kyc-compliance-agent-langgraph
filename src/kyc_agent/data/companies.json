@@ -27,6 +27,15 @@
       "sic_codes": ["10710"],
       "officers": ["Lena Marsh"],
       "psc": ["Lena Marsh"]
+    },
+    "55667788": {
+      "name": "Brightwater Labs Ltd",
+      "status": "active",
+      "incorporated": "2026-08-01",
+      "jurisdiction": "GB",
+      "sic_codes": ["72190"],
+      "officers": ["Amara Diallo"],
+      "psc": ["Amara Diallo"]
     }
   }
 }

@@ -1,0 +1,8 @@
+{"step": 0, "node": "intake", "ms": 1.7}
+{"step": 1, "node": "research", "ms": 0.8, "tool_calls": [{"name": "screen_sanctions", "args": {"name": "Meridian Shell Holdings"}}, {"name": "screen_sanctions", "args": {"name": "Aurelio Baptista"}}, {"name": "lookup_company", "args": {"registration_number": "87654321"}}, {"name": "required_documents", "args": {"entity_type": "limited_company", "documents_provided": ["certificate_of_incorporation"]}}]}
+{"step": 2, "node": "tools", "ms": 4.2, "tool_results": [{"name": "screen_sanctions", "query": "Meridian Shell Holdings", "hits": 1, "top": 1.0}, {"name": "screen_sanctions", "query": "Aurelio Baptista", "hits": 1, "top": 1.0}, {"name": "lookup_company", "found": true, "status": "active"}, {"name": "required_documents", "missing": ["register_of_directors", "psc_register", "proof_of_address", "director_id"]}]}
+{"step": 3, "node": "research", "ms": 1.1}
+{"step": 4, "node": "assess", "ms": 0.5, "assessment": {"score": 100, "rating": "high", "factors": ["SANCTIONS_HIT", "SANCTIONS_HIT", "HIGH_RISK_JURISDICTION", "NO_PSC_DECLARED", "DOCUMENTS_MISSING", "HIGH_VOLUME"]}}
+{"step": 5, "node": "draft", "ms": 0.6}
+{"step": 6, "node": "__interrupt__", "ms": 0.4, "waiting_for": "human_review"}
+{"event": "end", "case_id": "KYC-00202", "paused_for_human": true, "latency_ms": 9.7, "tokens": {"in": 0, "out": 0}}
